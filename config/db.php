@@ -1,7 +1,13 @@
 
 <?php
-// Define global root path
-define('ROOT_PATH', '/think-twice');
+// Define global root path dynamically
+if (in_array($_SERVER['HTTP_HOST'] ?? '', ['localhost', '127.0.0.1', '::1'])) {
+    define('ROOT_PATH', '/think-twice');
+} else {
+    // On the live server, we are at the domain root, so we use an empty string
+    // This prevents the '//public' protocol-relative URL bug that breaks CSS!
+    define('ROOT_PATH', '');
+}
 define('BASE_URL', 'https://thinktwice.werevu.co.ke'); // Live domain for callbacks
 
 // Database configuration
