@@ -71,7 +71,7 @@ foreach ($items as $item) {
 
 $suppliers = [];
 try {
-    $stmt = $conn->prepare("SELECT * FROM suppliers ORDER BY name");
+    $stmt = $conn->prepare("SELECT * FROM suppliers ORDER BY company_name");
     $stmt->execute();
     $suppliers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
@@ -141,7 +141,7 @@ try {
             <option value="">-- Select Supplier (optional) --</option>
             <?php foreach ($suppliers as $s): ?>
               <option value="<?= htmlspecialchars($s['id']) ?>">
-                <?= htmlspecialchars($s['name']) ?>
+                <?= htmlspecialchars($s['company_name']) ?>
               </option>
             <?php endforeach; ?>
           </select>

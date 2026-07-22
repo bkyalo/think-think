@@ -40,13 +40,21 @@ if ($resultCode === 0) {
     $phone         = $meta['PhoneNumber']        ?? null;
     $txDate        = $meta['TransactionDate']    ?? null;
 
-    // ── TODO: save confirmed payment to your database ────────────────────
-    // Example:
-    // require __DIR__ . '/config/db.php';
-    // $stmt = $conn->prepare(
-    //     "UPDATE sales SET mpesa_receipt=?, confirmed=1 WHERE checkout_id=?"
-    // );
-    // $stmt->execute([$receiptNumber, $checkoutId]);
+    require __DIR__ . '/config/db.php';
+    $stmt = $conn->prepare("
+        INSERT INTO mpesa_transactions (mpesa_receipt, phone, amount, checkout_request_id, merchant_request_id, result_code, result_desc, transaction_date)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ");
+    $stmt->execute([
+        $receiptNumber,
+        $phone,
+        $amount,
+        $checkoutId,
+        $merchantId,
+        $resultCode,
+        $resultDesc,
+        $txDate
+    ]);
 }
 
 // ── 5. Always respond with 200 OK + the expected JSON ───────────────────────

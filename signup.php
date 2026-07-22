@@ -104,12 +104,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 'role_id'  => $defaultRoleId,
             ]);
 
-            header("Location: " . ROOT_PATH);
-            exit;
+            $success = 'Account created successfully. You can now log in.';
+            $hideForm = true;
         }
 
     } catch (PDOException $e) {
-        $error = 'Database error: ' . $e->getMessage();
+        if ($e->getCode() == 23000) {
+            $error = 'Username or email already exists.';
+        } else {
+            error_log('Database error: ' . $e->getMessage());
+            $error = 'An error occurred. Please try again later.';
+        }
     }
 }
 ?>
@@ -185,12 +190,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       <div class="auth-subtitle">Join Think Twice</div>
     </div>
 
-    <?php if ($error): ?>
+    <?php if (!empty($success)): ?>
+      <div class="alert alert-success">
+        <?= htmlspecialchars($success) ?>
+      </div>
+      <script>
+          setTimeout(function() {
+              window.location.href = "<?= (ROOT_PATH ?: '/') ?>";
+          }, 3000);
+      </script>
+    <?php endif; ?>
+
+    <?php if (!empty($error)): ?>
       <div class="alert alert-danger">
         <?= htmlspecialchars($error) ?>
       </div>
     <?php endif; ?>
 
+    <?php if (empty($hideForm)): ?>
     <form id="signupForm" method="POST">
 
         <div class="form-group">
@@ -253,6 +270,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </button>
 
     </form>
+    <?php endif; ?>
 
     <div class="auth-footer">
         Already have an account?

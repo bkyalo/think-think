@@ -133,10 +133,30 @@ if (isset($_GET['action'])) {
         }
         $change = max(0, $cashPaid - ($total - $mpesaPaid));
 
+        $receiptNo = 'RCT-' . strtoupper(substr(uniqid(), -6));
+        $userId = $_SESSION['user_id'] ?? null;
+
+        try {
+            $conn->beginTransaction();
+            $stmt = $conn->prepare("INSERT INTO sales (receipt_no, total_amount, payment_method, cash_paid, mpesa_paid, change_amount, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)");
+            $stmt->execute([$receiptNo, $total, $method, $cashPaid, $mpesaPaid, $change, $userId]);
+            $saleId = $conn->lastInsertId();
+
+            $itemStmt = $conn->prepare("INSERT INTO sale_items (sale_id, barcode, quantity, price, total) VALUES (?, ?, ?, ?, ?)");
+            foreach ($_SESSION['cart'] as $ci) {
+                $itemStmt->execute([$saleId, $ci['barcode'], $ci['quantity'], $ci['price'], $ci['quantity'] * $ci['price']]);
+            }
+            $conn->commit();
+        } catch (PDOException $e) {
+            $conn->rollBack();
+            echo json_encode(['error' => 'Database error: ' . $e->getMessage()]);
+            exit;
+        }
+
         $_SESSION['last_receipt'] = [
-            'receipt_no' => 'RCT-' . strtoupper(substr(uniqid(), -6)),
+            'receipt_no' => $receiptNo,
             'date'       => date('d M Y H:i'),
-            'cashier'    => 'Admin',
+            'cashier'    => $_SESSION['name'] ?? 'Admin',
             'items'      => $_SESSION['cart'],
             'total'      => $total,
             'method'     => $method,
@@ -204,10 +224,33 @@ if (isset($_GET['action'])) {
             }
             $change = max(0, $cashPaid - ($total - $mpesaPaid));
 
+            $receiptNo = 'RCT-' . strtoupper(substr(uniqid(), -6));
+            $userId = $_SESSION['user_id'] ?? null;
+
+            $conn->beginTransaction();
+            try {
+                $stmt = $conn->prepare("INSERT INTO sales (receipt_no, total_amount, payment_method, cash_paid, mpesa_paid, change_amount, mpesa_receipt, user_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+                $stmt->execute([$receiptNo, $total, $mode, $cashPaid, $mpesaPaid, $change, $txRow['mpesa_receipt'], $userId]);
+                $saleId = $conn->lastInsertId();
+
+                $itemStmt = $conn->prepare("INSERT INTO sale_items (sale_id, barcode, quantity, price, total) VALUES (?, ?, ?, ?, ?)");
+                foreach ($_SESSION['cart'] as $ci) {
+                    $itemStmt->execute([$saleId, $ci['barcode'], $ci['quantity'], $ci['price'], $ci['quantity'] * $ci['price']]);
+                }
+                
+                // Mark transaction as matched so it can't be reused
+                $conn->prepare("UPDATE mpesa_transactions SET matched = 1 WHERE id = ?")->execute([$txId]);
+                $conn->commit();
+            } catch (PDOException $e) {
+                $conn->rollBack();
+                echo json_encode(['error' => 'Database error: ' . $e->getMessage()]);
+                exit;
+            }
+
             $_SESSION['last_receipt'] = [
-                'receipt_no'    => 'RCT-' . strtoupper(substr(uniqid(), -6)),
+                'receipt_no'    => $receiptNo,
                 'date'          => date('d M Y H:i'),
-                'cashier'       => 'Admin',
+                'cashier'       => $_SESSION['name'] ?? 'Admin',
                 'items'         => $_SESSION['cart'],
                 'total'         => $total,
                 'method'        => $mode,
@@ -216,9 +259,6 @@ if (isset($_GET['action'])) {
                 'change'        => $change,
                 'mpesa_receipt' => $txRow['mpesa_receipt'],
             ];
-
-            // Mark transaction as matched so it can't be reused
-            $conn->prepare("UPDATE mpesa_transactions SET matched = 1 WHERE id = ?")->execute([$txId]);
 
             unset($_SESSION['stk_checkout_id'], $_SESSION['stk_amount'], $_SESSION['stk_phone']);
             $_SESSION['cart'] = [];
@@ -343,21 +383,42 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $change          = $cashReceived - $freshTotal;
             $paymentComplete = true;
 
-            $_SESSION['last_receipt'] = [
-                'receipt_no' => 'RCT-' . strtoupper(substr(uniqid(), -6)),
-                'date'       => date('d M Y H:i'),
-                'cashier'    => 'Admin',
-                'items'      => $_SESSION['cart'],
-                'total'      => $freshTotal,
-                'method'     => 'cash',
-                'cash_paid'  => $cashReceived,
-                'mpesa_paid' => 0,
-                'change'     => $change,
-            ];
+            $receiptNo = 'RCT-' . strtoupper(substr(uniqid(), -6));
+            $userId = $_SESSION['user_id'] ?? null;
 
-            $_SESSION['cart'] = [];
-            header('Location: pos.php?show_receipt=1');
-            exit;
+            try {
+                $conn->beginTransaction();
+                $stmt = $conn->prepare("INSERT INTO sales (receipt_no, total_amount, payment_method, cash_paid, mpesa_paid, change_amount, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)");
+                $stmt->execute([$receiptNo, $freshTotal, 'cash', $cashReceived, 0, $change, $userId]);
+                $saleId = $conn->lastInsertId();
+
+                $itemStmt = $conn->prepare("INSERT INTO sale_items (sale_id, barcode, quantity, price, total) VALUES (?, ?, ?, ?, ?)");
+                foreach ($_SESSION['cart'] as $ci) {
+                    $itemStmt->execute([$saleId, $ci['barcode'], $ci['quantity'], $ci['price'], $ci['quantity'] * $ci['price']]);
+                }
+                $conn->commit();
+            } catch (PDOException $e) {
+                $conn->rollBack();
+                $error = "Error saving sale: " . $e->getMessage();
+            }
+
+            if (!$error) {
+                $_SESSION['last_receipt'] = [
+                    'receipt_no' => $receiptNo,
+                    'date'       => date('d M Y H:i'),
+                    'cashier'    => $_SESSION['name'] ?? 'Admin',
+                    'items'      => $_SESSION['cart'],
+                    'total'      => $freshTotal,
+                    'method'     => 'cash',
+                    'cash_paid'  => $cashReceived,
+                    'mpesa_paid' => 0,
+                    'change'     => $change,
+                ];
+
+                $_SESSION['cart'] = [];
+                header('Location: pos.php?show_receipt=1');
+                exit;
+            }
         } else {
             $shortage = $freshTotal - $cashReceived;
             $error = "Insufficient payment. Short by: " . number_format($shortage, 2);

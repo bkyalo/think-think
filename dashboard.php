@@ -13,9 +13,9 @@ $error_msg = '';
 try {
     // Today's revenue and sales count
     $todayStmt = $conn->prepare("
-        SELECT COUNT(*) as count, COALESCE(SUM(amount), 0) as revenue
-        FROM mpesa_transactions
-        WHERE result_code = 0 AND DATE(created_at) = CURDATE()
+        SELECT COUNT(*) as count, COALESCE(SUM(total_amount), 0) as revenue
+        FROM sales
+        WHERE DATE(created_at) = CURDATE()
     ");
     $todayStmt->execute();
     $today = $todayStmt->fetch(PDO::FETCH_ASSOC);
@@ -52,9 +52,9 @@ try {
 
     // Monthly revenue for chart (last 7 days)
     $chartStmt = $conn->prepare("
-        SELECT DATE(created_at) as day, COALESCE(SUM(amount), 0) as revenue, COUNT(*) as txns
-        FROM mpesa_transactions
-        WHERE result_code = 0 AND created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+        SELECT DATE(created_at) as day, COALESCE(SUM(total_amount), 0) as revenue, COUNT(*) as txns
+        FROM sales
+        WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
         GROUP BY DATE(created_at)
         ORDER BY day ASC
     ");
@@ -75,11 +75,10 @@ try {
     // This week vs last week revenue
     $weekStmt = $conn->prepare("
         SELECT
-            SUM(CASE WHEN created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY) THEN amount ELSE 0 END) as this_week,
+            SUM(CASE WHEN created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY) THEN total_amount ELSE 0 END) as this_week,
             SUM(CASE WHEN created_at < DATE_SUB(CURDATE(), INTERVAL 6 DAY)
-                      AND created_at >= DATE_SUB(CURDATE(), INTERVAL 13 DAY) THEN amount ELSE 0 END) as last_week
-        FROM mpesa_transactions
-        WHERE result_code = 0
+                      AND created_at >= DATE_SUB(CURDATE(), INTERVAL 13 DAY) THEN total_amount ELSE 0 END) as last_week
+        FROM sales
     ");
     $weekStmt->execute();
     $weekData = $weekStmt->fetch(PDO::FETCH_ASSOC);
@@ -88,7 +87,7 @@ try {
     $weekChange = $lastWeek > 0 ? round((($thisWeek - $lastWeek) / $lastWeek) * 100, 1) : 0;
 
     // Total all-time revenue
-    $totalRevStmt = $conn->prepare("SELECT COALESCE(SUM(amount), 0) as total FROM mpesa_transactions WHERE result_code = 0");
+    $totalRevStmt = $conn->prepare("SELECT COALESCE(SUM(total_amount), 0) as total FROM sales");
     $totalRevStmt->execute();
     $stats['total_revenue'] = $totalRevStmt->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
 

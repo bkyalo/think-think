@@ -21,10 +21,9 @@ try {
             SELECT
                 DATE(created_at) as sale_date,
                 COUNT(*) as total_sales,
-                SUM(amount) as revenue
-            FROM mpesa_transactions
-            WHERE result_code = 0
-              AND DATE(created_at) BETWEEN :from AND :to
+                SUM(total_amount) as revenue
+            FROM sales
+            WHERE DATE(created_at) BETWEEN :from AND :to
             GROUP BY DATE(created_at)
             ORDER BY sale_date DESC
         ");
@@ -139,6 +138,34 @@ try {
         }
     }
 
+    /* ── PROCUREMENT REPORT ───────────────────────────────────────── */
+    elseif ($report_type === 'procurement') {
+        $stmt = $conn->prepare("
+            SELECT
+                r.id, r.requisition_date, r.due_date, r.status,
+                s.company_name AS supplier_name,
+                (SELECT SUM(total) FROM requisition_items WHERE requisition_id = r.id) as total_value
+            FROM requisitions r
+            LEFT JOIN suppliers s ON r.supplier = s.id
+            WHERE DATE(r.requisition_date) BETWEEN :from AND :to
+            ORDER BY r.requisition_date DESC
+        ");
+        $stmt->execute(['from' => $date_from, 'to' => $date_to]);
+        $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        if ($data) {
+            $totalReqs = count($data);
+            $pending   = count(array_filter($data, fn($r) => ($r['status'] ?? 'pending') === 'pending'));
+            $totalVal  = array_sum(array_column($data, 'total_value'));
+            
+            $insights = [
+                ['label' => 'Total Requisitions', 'value' => $totalReqs,                                'color' => 'var(--text)'],
+                ['label' => 'Pending Orders',     'value' => $pending,                                  'color' => 'var(--warn)'],
+                ['label' => 'Total Value',        'value' => 'KES ' . number_format($totalVal, 0),      'color' => 'var(--primary)'],
+            ];
+        }
+    }
+
 } catch (PDOException $e) {
     $error = 'Error fetching report: ' . $e->getMessage();
 }
@@ -148,6 +175,7 @@ $reportTitles = [
     'inventory'    => 'Inventory Stock Report',
     'suppliers'    => 'Supplier Performance',
     'transactions' => 'M-Pesa Transactions',
+    'procurement'  => 'Procurement Reports',
 ];
 $currentTitle = $reportTitles[$report_type] ?? 'Report';
 ?>
@@ -222,10 +250,12 @@ $currentTitle = $reportTitles[$report_type] ?? 'Report';
          class="report-tab <?= $report_type === 'suppliers' ? 'active' : '' ?>">Suppliers</a>
       <a href="?type=transactions&date_from=<?= $date_from ?>&date_to=<?= $date_to ?>"
          class="report-tab <?= $report_type === 'transactions' ? 'active' : '' ?>">Transactions</a>
+      <a href="?type=procurement&date_from=<?= $date_from ?>&date_to=<?= $date_to ?>"
+         class="report-tab <?= $report_type === 'procurement' ? 'active' : '' ?>">Procurement</a>
     </div>
 
     <!-- DATE FILTER (not for inventory/suppliers) -->
-    <?php if (in_array($report_type, ['sales', 'transactions'])): ?>
+    <?php if (in_array($report_type, ['sales', 'transactions', 'procurement'])): ?>
     <form method="GET" class="date-filter-row">
       <input type="hidden" name="type" value="<?= htmlspecialchars($report_type) ?>">
       <div>
@@ -258,7 +288,7 @@ $currentTitle = $reportTitles[$report_type] ?? 'Report';
       <div class="card-header">
         <div>
           <div class="card-title"><?= $currentTitle ?></div>
-          <?php if (in_array($report_type, ['sales', 'transactions'])): ?>
+          <?php if (in_array($report_type, ['sales', 'transactions', 'procurement'])): ?>
             <div class="card-subtitle"><?= date('d M Y', strtotime($date_from)) ?> — <?= date('d M Y', strtotime($date_to)) ?></div>
           <?php endif; ?>
         </div>
@@ -462,6 +492,46 @@ $currentTitle = $reportTitles[$report_type] ?? 'Report';
                 <td colspan="2" class="font-bold text-right" style="padding-right:16px;">Total Collected</td>
                 <td class="text-right font-bold text-primary font-mono"><?= number_format($totalSuccessAmt, 2) ?></td>
                 <td colspan="3"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      <?php elseif ($report_type === 'procurement'): ?>
+        <div style="overflow-x: auto;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Req ID</th>
+                <th>Requisition Date</th>
+                <th>Due Date</th>
+                <th>Supplier</th>
+                <th class="text-right">Total Value (KES)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php foreach ($data as $row): ?>
+              <tr>
+                <td class="font-mono text-sm">REQ-<?= str_pad($row['id'], 4, '0', STR_PAD_LEFT) ?></td>
+                <td class="font-mono text-sm"><?= date('d M Y', strtotime($row['requisition_date'])) ?></td>
+                <td class="font-mono text-sm"><?= $row['due_date'] ? date('d M Y', strtotime($row['due_date'])) : '—' ?></td>
+                <td class="font-semibold"><?= htmlspecialchars($row['supplier_name'] ?? '—') ?></td>
+                <td class="text-right font-bold text-primary font-mono"><?= number_format((float)$row['total_value'], 2) ?></td>
+                <td>
+                  <?php if (($row['status'] ?? 'pending') === 'approved'): ?>
+                    <span class="badge badge-success">Approved</span>
+                  <?php else: ?>
+                    <span class="badge badge-warn">Pending</span>
+                  <?php endif; ?>
+                </td>
+              </tr>
+              <?php endforeach; ?>
+            </tbody>
+            <tfoot>
+              <tr style="border-top: 2px solid var(--border);">
+                <td colspan="4" class="font-bold text-right" style="padding-right:16px;">Total Procurement Value</td>
+                <td class="text-right font-bold text-primary font-mono"><?= number_format(array_sum(array_column($data, 'total_value')), 2) ?></td>
+                <td></td>
               </tr>
             </tfoot>
           </table>
