@@ -11,10 +11,18 @@ if (in_array($_SERVER['HTTP_HOST'] ?? '', ['localhost', '127.0.0.1', '::1'])) {
 define('BASE_URL', 'https://thinktwice.werevu.co.ke'); // Live domain for callbacks
 
 // Database configuration
-$host = "localhost";
-$dbname = "think-twice"; // change this
-$username = "root";
-$password = ""; // default for XAMPP is empty
+if (in_array($_SERVER['HTTP_HOST'] ?? '', ['localhost', '127.0.0.1', '::1'])) {
+    $host = "localhost";
+    $dbname = "think-twice";
+    $username = "root";
+    $password = "";
+} else {
+    // Live database credentials
+    $host = "localhost"; // Usually localhost even on live cPanel/hosting
+    $dbname = "thinktwice";
+    $username = "bentito";
+    $password = "Ben17872";
+}
 
 try {
     // Create PDO connection
