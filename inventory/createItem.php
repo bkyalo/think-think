@@ -170,7 +170,7 @@ try {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Items Management - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
 </head>
 <body class="page-container">
 
@@ -323,7 +323,7 @@ try {
       <div class="card" style="grid-column: span 2;">
         <div class="card-header">
           <div class="card-title">All Items (<?= count($items) ?>)</div>
-          <a href="/think-twice/inventory/wareHousing.php" class="btn btn-secondary btn-sm">Manage Stock</a>
+          <a href="<?= ROOT_PATH ?>/inventory/wareHousing.php" class="btn btn-secondary btn-sm">Manage Stock</a>
         </div>
 
         <?php if (empty($items)): ?>

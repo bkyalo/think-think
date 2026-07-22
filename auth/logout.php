@@ -23,5 +23,5 @@ if (ini_get("session.use_cookies")) {
 session_destroy();
 
 
-header("Location: /think-twice/");
+header("Location: " . ROOT_PATH);
 exit;

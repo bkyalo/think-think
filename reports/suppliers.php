@@ -30,7 +30,7 @@ try {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Suppliers Report - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
   <style>
     @media print {
       .navigation-header, .no-print { display: none !important; }
@@ -82,7 +82,7 @@ try {
       </div>
       <button type="submit" class="btn btn-primary btn-sm">Filter</button>
       <a href="?" class="btn btn-secondary btn-sm">Reset</a>
-      <a href="/think-twice/suppliers.php" class="btn btn-secondary btn-sm">Manage Suppliers</a>
+      <a href="<?= ROOT_PATH ?>/suppliers.php" class="btn btn-secondary btn-sm">Manage Suppliers</a>
       <button type="button" onclick="window.print()" class="btn btn-secondary btn-sm" style="margin-left:auto;">Print</button>
     </form>
 

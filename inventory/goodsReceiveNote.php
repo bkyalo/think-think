@@ -72,7 +72,7 @@ try {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Goods Receive Note - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
 </head>
 <body class="page-container">
 
@@ -104,14 +104,14 @@ try {
     <div class="card">
       <div class="card-header">
         <div class="card-title">Approved Requisitions — Awaiting Receipt</div>
-        <a href="/think-twice/inventory/orderEntryApproval.php" class="btn btn-secondary btn-sm">View All Orders</a>
+        <a href="<?= ROOT_PATH ?>/inventory/orderEntryApproval.php" class="btn btn-secondary btn-sm">View All Orders</a>
       </div>
 
       <?php if (empty($requisitions)): ?>
         <div class="text-center text-muted" style="padding: var(--space-xl);">
           No approved requisitions awaiting receipt.
           <br><br>
-          <a href="/think-twice/inventory/orderEntryApproval.php" class="btn btn-secondary btn-sm">Go to Approvals</a>
+          <a href="<?= ROOT_PATH ?>/inventory/orderEntryApproval.php" class="btn btn-secondary btn-sm">Go to Approvals</a>
         </div>
       <?php else: ?>
         <table class="table">

@@ -17,7 +17,7 @@ if (session_status() === PHP_SESSION_NONE) {
 // ── requireLogin() ───────────────────────────────────────────
 function requireLogin(): void {
     if (empty($_SESSION['user_id'])) {
-        header('Location: /think-twice');
+        header('Location: ' . ROOT_PATH);
         exit;
     }
 }
@@ -33,7 +33,7 @@ function requirePermission(string $perm): void {
 
     $permissions = $_SESSION['permissions'] ?? [];
     if (!in_array($perm, $permissions)) {
-        header('Location: /think-twice/dashboard.php?error=unauthorized');
+        header('Location: ' . ROOT_PATH . '/dashboard.php?error=unauthorized');
         exit;
     }
 }

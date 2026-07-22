@@ -104,7 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 'role_id'  => $defaultRoleId,
             ]);
 
-            header("Location: /think-twice");
+            header("Location: " . ROOT_PATH);
             exit;
         }
 
@@ -119,7 +119,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Think Twice</title>
-    <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+    <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
     <style>
         body {
             display: flex;
@@ -256,7 +256,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <div class="auth-footer">
         Already have an account?
-        <a href="/think-twice">Login</a>
+        <a href="<?= ROOT_PATH ?>/">Login</a>
     </div>
   </div>
 </div>

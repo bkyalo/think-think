@@ -30,7 +30,7 @@ try {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>User Report - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
   <style>
     .perm-chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 10px;
                  font-size: 11px; font-weight: 600; background: rgba(0,153,94,0.12); color: var(--primary);
@@ -71,7 +71,7 @@ try {
     <?php endif; ?>
 
     <div class="flex-between mb-lg no-print">
-      <a href="/think-twice/sacred/admin.php" class="btn btn-primary btn-sm">Manage Roles</a>
+      <a href="<?= ROOT_PATH ?>/sacred/admin.php" class="btn btn-primary btn-sm">Manage Roles</a>
       <button onclick="window.print()" class="btn btn-secondary btn-sm">Print</button>
     </div>
 

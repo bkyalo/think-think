@@ -33,7 +33,7 @@ function currentCyclePrice(array $cycle): float {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Price Cycles - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
   <style>
     .price-progress { height: 6px; background: var(--bg); border-radius: 3px; overflow: hidden; margin-top: 4px; }
     .price-progress-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
@@ -61,7 +61,7 @@ function currentCyclePrice(array $cycle): float {
     <?php endif; ?>
 
     <div class="flex-between mb-lg no-print">
-      <a href="/think-twice/inventory/cycleManagement.php" class="btn btn-primary btn-sm">Manage Cycles</a>
+      <a href="<?= ROOT_PATH ?>/inventory/cycleManagement.php" class="btn btn-primary btn-sm">Manage Cycles</a>
       <button onclick="window.print()" class="btn btn-secondary btn-sm">Print</button>
     </div>
 

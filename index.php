@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 // ── 5. Redirect to the dashboard ─────────────────────────
-                header('Location: /think-twice/dashboard.php');
+                header('Location: ' . ROOT_PATH . '/dashboard.php');
                 exit;
             }
 
@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
   <style>
     body {
       display: flex;
@@ -180,7 +180,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </button>
 
   <div class="auth-footer">
-    Don't have an account? <a href="/think-twice/signup.php">Create one</a>
+    Don't have an account? <a href="<?= ROOT_PATH ?>/signup.php">Create one</a>
   </div>
 </form>
 

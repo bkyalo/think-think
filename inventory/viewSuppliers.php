@@ -37,7 +37,7 @@ $totalValue  = array_sum(array_map(fn($i) => $i['current_stock'] * $i['selling_p
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Item Listing - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
 </head>
 <body class="page-container">
 
@@ -79,8 +79,8 @@ $totalValue  = array_sum(array_map(fn($i) => $i['current_stock'] * $i['selling_p
       <div class="card-header">
         <div class="card-title">All Items (<?= $totalItems ?>)</div>
         <div class="flex gap-sm">
-          <a href="/think-twice/inventory/createItem.php" class="btn btn-primary btn-sm">+ Add Item</a>
-          <a href="/think-twice/inventory/wareHousing.php" class="btn btn-secondary btn-sm">Update Stock</a>
+          <a href="<?= ROOT_PATH ?>/inventory/createItem.php" class="btn btn-primary btn-sm">+ Add Item</a>
+          <a href="<?= ROOT_PATH ?>/inventory/wareHousing.php" class="btn btn-secondary btn-sm">Update Stock</a>
         </div>
       </div>
 
@@ -88,7 +88,7 @@ $totalValue  = array_sum(array_map(fn($i) => $i['current_stock'] * $i['selling_p
         <div class="text-center text-muted" style="padding: var(--space-xl);">
           No items yet.
           <br><br>
-          <a href="/think-twice/inventory/createItem.php" class="btn btn-primary btn-sm">Create First Item</a>
+          <a href="<?= ROOT_PATH ?>/inventory/createItem.php" class="btn btn-primary btn-sm">Create First Item</a>
         </div>
       <?php else: ?>
         <div style="overflow-x: auto;">
@@ -144,9 +144,9 @@ $totalValue  = array_sum(array_map(fn($i) => $i['current_stock'] * $i['selling_p
                 </td>
                 <td>
                   <div class="flex gap-sm">
-                    <a href="/think-twice/inventory/createItem.php?editId=<?= (int)$item['id'] ?>"
+                    <a href="<?= ROOT_PATH ?>/inventory/createItem.php?editId=<?= (int)$item['id'] ?>"
                        class="btn btn-secondary btn-sm">Edit</a>
-                    <a href="/think-twice/inventory/wareHousing.php"
+                    <a href="<?= ROOT_PATH ?>/inventory/wareHousing.php"
                        class="btn btn-ghost btn-sm">Stock</a>
                   </div>
                 </td>

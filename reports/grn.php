@@ -93,7 +93,7 @@ $grnRef = fn(string $date): string => 'GRN-' . date('Ymd', strtotime($date));
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Goods Received Notes (GRN) - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
   <style>
     .process-chip { display:inline-flex; align-items:center; gap:4px; padding:2px 8px;
                     border-radius:10px; font-size:11px; font-weight:600; margin:1px; }

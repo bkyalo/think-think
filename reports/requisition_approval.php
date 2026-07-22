@@ -93,7 +93,7 @@ function statusBadge(string $status): string {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Requisition Approval Report - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
   <style>
     .approval-timeline { display:flex; gap:0; margin-bottom: var(--space-xl); }
     .tl-step { flex:1; position:relative; text-align:center; }
@@ -229,7 +229,7 @@ function statusBadge(string $status): string {
       </div>
       <button type="submit" class="btn btn-primary btn-sm">Apply</button>
       <a href="?" class="btn btn-secondary btn-sm">Reset</a>
-      <a href="/think-twice/inventory/requisitions.php" class="btn btn-secondary btn-sm">+ New Requisition</a>
+      <a href="<?= ROOT_PATH ?>/inventory/requisitions.php" class="btn btn-secondary btn-sm">+ New Requisition</a>
       <button type="button" onclick="window.print()" class="btn btn-secondary btn-sm" style="margin-left:auto;">Print</button>
     </form>
 

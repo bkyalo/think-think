@@ -157,7 +157,7 @@ $currentTitle = $reportTitles[$report_type] ?? 'Report';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= $currentTitle ?> - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
   <style>
     .report-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: var(--space-xl); }
     .report-tab {

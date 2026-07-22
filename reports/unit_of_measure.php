@@ -27,7 +27,7 @@ try {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Units of Measure - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
   <style>
     @media print {
       .navigation-header, .no-print { display: none !important; }
@@ -53,7 +53,7 @@ try {
     <?php endif; ?>
 
     <div class="flex-between mb-lg no-print">
-      <a href="/think-twice/inventory/unitofMeasure.php" class="btn btn-primary btn-sm">Manage Units</a>
+      <a href="<?= ROOT_PATH ?>/inventory/unitofMeasure.php" class="btn btn-primary btn-sm">Manage Units</a>
       <button onclick="window.print()" class="btn btn-secondary btn-sm">Print</button>
     </div>
 

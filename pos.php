@@ -35,7 +35,7 @@ if (isset($_GET['action'])) {
             'PartyA'            => $phone,
             'PartyB'            => $shortcode,
             'PhoneNumber'       => $phone,
-            'CallBackURL'       => 'https://think-twice.wuaze.com/mpesa-callback.php',
+            'CallBackURL'       => BASE_URL . '/mpesa-callback.php',
             // ── AccountReference appears as the account label in the STK prompt.
             // The BUSINESS NAME shown at the top of the prompt is set in Daraja portal
             // under your Paybill/Till registration — not here in code.
@@ -62,7 +62,12 @@ if (isset($_GET['action'])) {
             ],
         ]);
         $result = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
+
+        // Log the raw response for debugging
+        error_log("M-Pesa STK Push HTTP Code: $httpCode");
+        error_log("M-Pesa STK Push Response: " . print_r($result, true));
 
         $json = json_decode($result, true);
 
@@ -375,7 +380,7 @@ if ($showReceipt) unset($_SESSION['last_receipt']);
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>POS Terminal - Think Twice</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/think-twice/public/pos-styles.css">
+<link rel="stylesheet" href="<?= ROOT_PATH ?>/public/pos-styles.css">
 <style>
   :root {
     --bg:         #f0f4f8;
@@ -608,7 +613,7 @@ if ($showReceipt) unset($_SESSION['last_receipt']);
 
 <!-- TOP BAR -->
 <div class="topbar">
-  <div class="topbar-brand"  onclick="window.location.href='/think-twice/dashboard.php'"
+  <div class="topbar-brand"  onclick="window.location.href='<?= ROOT_PATH ?>/dashboard.php'"
     style="cursor:pointer;">&#9632; POS Terminal — Think Twice</div>
   <div class="topbar-meta">
     Cashier: <span>Admin</span> &nbsp;|&nbsp;
@@ -715,7 +720,7 @@ if ($showReceipt) unset($_SESSION['last_receipt']);
     </button>
 
     <!-- UPDATED: links to main Inventory dashboard, not just warehousing -->
-    <a href="/think-twice/itemsandInventory.php" class="action-btn">
+    <a href="<?= ROOT_PATH ?>/itemsandInventory.php" class="action-btn">
       <span class="icon-dot dot-blue"></span> View Inventory
     </a>
 
@@ -1148,16 +1153,28 @@ async function sendStkPush() {
             body:    JSON.stringify({ phone, amount }),
         });
         const data = await res.json();
+        
+        console.log('STK Push Response:', data);  // Debug logging
 
-        if (data.ResponseCode === '0') {
+        // Safaricom returns ResponseCode as string "0" on success
+        if (data.ResponseCode === '0' || data.responseCode === '0' || data.resultCode === 0) {
             showStkStatus('waiting', '⟳ Prompt sent! Waiting for PIN entry…');
             _pollInterval = setInterval(pollStkStatus, 5000);
         } else {
-            showStkStatus('failed', '✗ Failed: ' + (data.errorMessage || data.ResponseDescription || 'Unknown error'));
+            // Build a more descriptive error message
+            let errorMsg = 'Unknown error';
+            if (data.errorMessage) errorMsg = data.errorMessage;
+            else if (data.ResponseDescription) errorMsg = data.ResponseDescription;
+            else if (data.responseDescription) errorMsg = data.responseDescription;
+            else if (data.error) errorMsg = data.error;
+            else if (data.Reason) errorMsg = data.Reason;
+            else if (data.message) errorMsg = data.message;
+            
+            showStkStatus('failed', '✗ Failed: ' + errorMsg);
             resetStkButton();
         }
     } catch (err) {
-        showStkStatus('failed', '✗ Network error. Check your connection.');
+        showStkStatus('failed', '✗ Network error: ' + err.message);
         resetStkButton();
     }
 }

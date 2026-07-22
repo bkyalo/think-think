@@ -66,7 +66,7 @@ $approvedCount = count(array_filter($requisitions, fn($r) => strtolower($r['stat
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Order Approvals - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
 </head>
 <body class="page-container">
 
@@ -110,14 +110,14 @@ $approvedCount = count(array_filter($requisitions, fn($r) => strtolower($r['stat
     <div class="card">
       <div class="card-header">
         <div class="card-title">All Requisitions (<?= count($requisitions) ?>)</div>
-        <a href="/think-twice/inventory/orderEntry.php" class="btn btn-primary btn-sm">+ New Requisition</a>
+        <a href="<?= ROOT_PATH ?>/inventory/orderEntry.php" class="btn btn-primary btn-sm">+ New Requisition</a>
       </div>
 
       <?php if (empty($requisitions)): ?>
         <div class="text-center text-muted" style="padding: var(--space-xl);">
           No requisitions found.
           <br><br>
-          <a href="/think-twice/inventory/orderEntry.php" class="btn btn-primary btn-sm">Create First Requisition</a>
+          <a href="<?= ROOT_PATH ?>/inventory/orderEntry.php" class="btn btn-primary btn-sm">Create First Requisition</a>
         </div>
       <?php else: ?>
         <div style="overflow-x: auto;">

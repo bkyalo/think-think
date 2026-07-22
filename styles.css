@@ -1,4 +1,4 @@
 /* Legacy styles - superseded by /public/theme.css */
 /* All pages should now use /public/theme.css */
 
-@import url('/think-twice/public/theme.css');
+@import url('public/theme.css');

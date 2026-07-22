@@ -113,7 +113,7 @@ function statusBadge(string $status): string {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Suppliers - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
   <style>
     .supplier-grid { display:grid; grid-template-columns:340px 1fr; gap:var(--space-lg); align-items:start; }
     @media (max-width:900px) { .supplier-grid { grid-template-columns:1fr; } }
@@ -241,7 +241,7 @@ function statusBadge(string $status): string {
               <?= $editSupplier ? 'Update Supplier' : 'Add Supplier' ?>
             </button>
             <?php if ($editSupplier): ?>
-              <a href="/think-twice/suppliers.php" class="btn btn-secondary" style="flex:1; text-align:center;">Cancel</a>
+              <a href="<?= ROOT_PATH ?>/suppliers.php" class="btn btn-secondary" style="flex:1; text-align:center;">Cancel</a>
             <?php endif; ?>
           </div>
         </form>
@@ -251,7 +251,7 @@ function statusBadge(string $status): string {
       <div class="card">
         <div class="card-header">
           <div class="card-title">All Suppliers</div>
-          <a href="/think-twice/reports/suppliers.php" class="btn btn-secondary btn-sm">View Report</a>
+          <a href="<?= ROOT_PATH ?>/reports/suppliers.php" class="btn btn-secondary btn-sm">View Report</a>
         </div>
 
         <?php if (empty($suppliers)): ?>

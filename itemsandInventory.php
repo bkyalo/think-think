@@ -9,7 +9,7 @@ requireLogin();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inventory Management - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
 </head>
 <body class="page-container">
 
@@ -30,9 +30,9 @@ requireLogin();
           <div class="card-title">Item Management</div>
         </div>
         <div class="card-body" style="display: flex; flex-direction: column; gap: 12px;">
-          <a href="/think-twice/inventory/createItem.php" class="btn btn-primary btn-block">Create New Item</a>
-          <a href="/think-twice/inventory/viewSuppliers.php" class="btn btn-secondary btn-block">View Items</a>
-          <a href="/think-twice/inventory/unitofMeasure.php" class="btn btn-secondary btn-block">Units of Measure</a>
+          <a href="<?= ROOT_PATH ?>/inventory/createItem.php" class="btn btn-primary btn-block">Create New Item</a>
+          <a href="<?= ROOT_PATH ?>/inventory/viewSuppliers.php" class="btn btn-secondary btn-block">View Items</a>
+          <a href="<?= ROOT_PATH ?>/inventory/unitofMeasure.php" class="btn btn-secondary btn-block">Units of Measure</a>
         </div>
       </div>
 
@@ -42,8 +42,8 @@ requireLogin();
           <div class="card-title">Category Management</div>
         </div>
         <div class="card-body" style="display: flex; flex-direction: column; gap: 12px;">
-          <a href="/think-twice/inventory/createCategory.php" class="btn btn-primary btn-block">Create Category</a>
-          <a href="/think-twice/inventory/priceSetting.php" class="btn btn-secondary btn-block">Price Setting</a>
+          <a href="<?= ROOT_PATH ?>/inventory/createCategory.php" class="btn btn-primary btn-block">Create Category</a>
+          <a href="<?= ROOT_PATH ?>/inventory/priceSetting.php" class="btn btn-secondary btn-block">Price Setting</a>
         </div>
       </div>
 
@@ -53,9 +53,9 @@ requireLogin();
           <div class="card-title">Stock Management</div>
         </div>
         <div class="card-body" style="display: flex; flex-direction: column; gap: 12px;">
-          <a href="/think-twice/inventory/goodsReceiveNote.php" class="btn btn-primary btn-block">Goods Receive Note</a>
-          <a href="/think-twice/inventory/wareHousing.php" class="btn btn-secondary btn-block">Warehousing</a>
-          <a href="/think-twice/inventory/cycleManagement.php" class="btn btn-secondary btn-block">Cycle Management</a>
+          <a href="<?= ROOT_PATH ?>/inventory/goodsReceiveNote.php" class="btn btn-primary btn-block">Goods Receive Note</a>
+          <a href="<?= ROOT_PATH ?>/inventory/wareHousing.php" class="btn btn-secondary btn-block">Warehousing</a>
+          <a href="<?= ROOT_PATH ?>/inventory/cycleManagement.php" class="btn btn-secondary btn-block">Cycle Management</a>
         </div>
       </div>
 
@@ -65,8 +65,8 @@ requireLogin();
           <div class="card-title">Purchase Orders</div>
         </div>
         <div class="card-body" style="display: flex; flex-direction: column; gap: 12px;">
-          <a href="/think-twice/inventory/orderEntry.php" class="btn btn-primary btn-block">Create Requisition</a>
-          <a href="/think-twice/inventory/orderEntryApproval.php" class="btn btn-secondary btn-block">Approve Requisition</a>
+          <a href="<?= ROOT_PATH ?>/inventory/orderEntry.php" class="btn btn-primary btn-block">Create Requisition</a>
+          <a href="<?= ROOT_PATH ?>/inventory/orderEntryApproval.php" class="btn btn-secondary btn-block">Approve Requisition</a>
         </div>
       </div>
 

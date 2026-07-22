@@ -114,7 +114,7 @@ $maxChart = max($chartAmounts ?: [1]);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
   <style>
     .kpi-card {
       background: var(--surface);
@@ -250,7 +250,7 @@ $maxChart = max($chartAmounts ?: [1]);
           <div class="card-title">Quick Actions</div>
         </div>
 
-        <a href="/think-twice/pos.php" class="quick-action">
+        <a href="<?= ROOT_PATH ?>/pos.php" class="quick-action">
           <div class="qa-icon">🛒</div>
           <div class="qa-text">
             <strong>Point of Sale</strong>
@@ -259,7 +259,7 @@ $maxChart = max($chartAmounts ?: [1]);
           <div class="qa-arrow">›</div>
         </a>
 
-        <a href="/think-twice/inventory/wareHousing.php" class="quick-action">
+        <a href="<?= ROOT_PATH ?>/inventory/wareHousing.php" class="quick-action">
           <div class="qa-icon">📦</div>
           <div class="qa-text">
             <strong>Update Stock</strong>
@@ -268,7 +268,7 @@ $maxChart = max($chartAmounts ?: [1]);
           <div class="qa-arrow">›</div>
         </a>
 
-        <a href="/think-twice/inventory/orderEntry.php" class="quick-action">
+        <a href="<?= ROOT_PATH ?>/inventory/orderEntry.php" class="quick-action">
           <div class="qa-icon">📋</div>
           <div class="qa-text">
             <strong>New Requisition</strong>
@@ -277,7 +277,7 @@ $maxChart = max($chartAmounts ?: [1]);
           <div class="qa-arrow">›</div>
         </a>
 
-        <a href="/think-twice/reports.php" class="quick-action">
+        <a href="<?= ROOT_PATH ?>/reports.php" class="quick-action">
           <div class="qa-icon">📊</div>
           <div class="qa-text">
             <strong>View Reports</strong>
@@ -286,7 +286,7 @@ $maxChart = max($chartAmounts ?: [1]);
           <div class="qa-arrow">›</div>
         </a>
 
-        <a href="/think-twice/suppliers.php" class="quick-action">
+        <a href="<?= ROOT_PATH ?>/suppliers.php" class="quick-action">
           <div class="qa-icon">🏢</div>
           <div class="qa-text">
             <strong>Suppliers</strong>
@@ -304,7 +304,7 @@ $maxChart = max($chartAmounts ?: [1]);
       <div class="card">
         <div class="card-header">
           <div class="card-title">Low Stock Alerts</div>
-          <a href="/think-twice/inventory/viewSuppliers.php" class="btn btn-secondary btn-sm">View All</a>
+          <a href="<?= ROOT_PATH ?>/inventory/viewSuppliers.php" class="btn btn-secondary btn-sm">View All</a>
         </div>
 
         <?php if (empty($lowStockItems)): ?>
@@ -346,7 +346,7 @@ $maxChart = max($chartAmounts ?: [1]);
       <div class="card" style="grid-column: span 2;">
         <div class="card-header">
           <div class="card-title">Recent M-Pesa Transactions</div>
-          <a href="/think-twice/reports.php?type=transactions" class="btn btn-secondary btn-sm">View All</a>
+          <a href="<?= ROOT_PATH ?>/reports.php?type=transactions" class="btn btn-secondary btn-sm">View All</a>
         </div>
 
         <?php if (empty($recentSales)): ?>

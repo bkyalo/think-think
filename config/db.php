@@ -1,5 +1,9 @@
 
 <?php
+// Define global root path
+define('ROOT_PATH', '/think-twice');
+define('BASE_URL', 'https://thinktwice.werevu.co.ke'); // Live domain for callbacks
+
 // Database configuration
 $host = "localhost";
 $dbname = "think-twice"; // change this

@@ -63,7 +63,7 @@ $allPermissions = ['pos', 'inventory', 'suppliers', 'reports', 'roles'];
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Role Management - Think Twice</title>
-  <link rel="stylesheet" href="/think-twice/public/theme.css?v=2">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/public/theme.css?v=2">
   <style>
     .perm-item { display: flex; align-items: center; gap: 8px; font-size: 13px; background: var(--surface-hover); padding: 10px; border-radius: 6px; cursor: pointer; margin-bottom: 6px; }
     .perm-item input { width: auto; margin: 0; }

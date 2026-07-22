@@ -5,16 +5,16 @@
   <div class="nav-brand">◊ Think Twice</div>
   
   <nav class="nav-links">
-    <a href="/think-twice/dashboard.php" class="common-link">Dashboard</a>
-    <a href="/think-twice/pos.php" class="common-link">Point of Sale</a>
-    <a href="/think-twice/suppliers.php" class="common-link">Suppliers</a>
-    <a href="/think-twice/reports.php" class="common-link">Reports</a>
-    <a href="/think-twice/itemsandInventory.php" class="common-link">Inventory</a>
-    <a href="/think-twice/sacred/admin.php" class="common-link">Admin</a>
+    <a href="<?= ROOT_PATH ?>/dashboard.php" class="common-link">Dashboard</a>
+    <a href="<?= ROOT_PATH ?>/pos.php" class="common-link">Point of Sale</a>
+    <a href="<?= ROOT_PATH ?>/suppliers.php" class="common-link">Suppliers</a>
+    <a href="<?= ROOT_PATH ?>/reports.php" class="common-link">Reports</a>
+    <a href="<?= ROOT_PATH ?>/itemsandInventory.php" class="common-link">Inventory</a>
+    <a href="<?= ROOT_PATH ?>/sacred/admin.php" class="common-link">Admin</a>
   </nav>
 
   <div class="nav-logout">
-    <form action="/think-twice/auth/logout.php" method="POST" style="margin: 0;">
+    <form action="<?= ROOT_PATH ?>/auth/logout.php" method="POST" style="margin: 0;">
       <button type="submit" class="logout-btn">Logout 🚪</button>
     </form>
   </div>
@@ -27,14 +27,14 @@
         const href = link.getAttribute('href');
 
         // Inventory link: active on the main page OR anything inside /inventory/
-        if (href === '/think-twice/itemsandInventory.php') {
-            if (path === href || path.startsWith('/think-twice/inventory/')) {
+        if (href === '<?= ROOT_PATH ?>/itemsandInventory.php') {
+            if (path === href || path.startsWith('<?= ROOT_PATH ?>/inventory/')) {
                 link.classList.add('current');
             }
 
         // Reports link: active on reports.php AND any /reports/ sub-page
-        } else if (href === '/think-twice/reports.php') {
-            if (path === href || path.startsWith('/think-twice/reports/')) {
+        } else if (href === '<?= ROOT_PATH ?>/reports.php') {
+            if (path === href || path.startsWith('<?= ROOT_PATH ?>/reports/')) {
                 link.classList.add('current');
             }
 
