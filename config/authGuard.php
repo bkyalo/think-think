@@ -14,6 +14,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+require_once __DIR__ . '/db.php';
+
 // ── requireLogin() ───────────────────────────────────────────
 function requireLogin(): void {
     if (empty($_SESSION['user_id'])) {
